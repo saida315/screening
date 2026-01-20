@@ -34,4 +34,35 @@ class GoogleBookServiceSmokeTests {
         assertThat(first.searchInfo()).isNotNull();
         assertThat(first.searchInfo().textSnippet()).isNotNull();
     }
+
+
+
+    @Test
+    void search_effectiveJava_returnsStructuredResults1() {
+
+        GoogleBook result =
+                googleBookService.searchBooks("effective java", null, null);
+
+        // Root level assertions
+        assertThat(result).isNotNull();
+        assertThat(result.kind()).isEqualTo("books#volumes");
+        assertThat(result.totalItems()).isGreaterThan(0);
+        assertThat(result.items()).isNotEmpty();
+
+        // First item assertions
+        GoogleBook.Item first = result.items().get(0);
+
+        assertThat(first.id()).isNotBlank();
+        assertThat(first.selfLink()).isNotBlank();
+
+        // VolumeInfo assertions
+        assertThat(first.volumeInfo()).isNotNull();
+        assertThat(first.volumeInfo().title()).isNotBlank();
+        assertThat(first.volumeInfo().authors()).isNotEmpty();
+        assertThat(first.volumeInfo().language()).isNotBlank();
+
+        // SearchInfo assertions
+        assertThat(first.searchInfo()).isNotNull();
+        assertThat(first.searchInfo().textSnippet()).isNotBlank();
+    }
 }

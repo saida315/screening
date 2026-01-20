@@ -23,5 +23,13 @@ public class GoogleBookService {
                 .retrieve()
                 .body(GoogleBook.class);
     }
+    public GoogleBook getBookByGoogleId(String googleId) {
+        return restClient.get()
+                .uri(uriBuilder -> uriBuilder
+                        .path("/volumes/{id}")
+                        .build(googleId))
+                .retrieve()
+                .body(GoogleBook.class);
+    }
 }
 

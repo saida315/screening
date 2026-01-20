@@ -16,6 +16,7 @@ public class Book {
      */
     @Id
     private String id;
+    private String googleId;
     private String title;
     private String author;
     private Integer pageCount;
